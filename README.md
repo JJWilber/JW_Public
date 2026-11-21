@@ -1,2 +1,2 @@
-# Excel_Projects
-Excel and VBA projects
+# JW Public Repository
+These are programming projects from John Wilber
