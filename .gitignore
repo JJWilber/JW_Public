@@ -409,3 +409,4 @@ FodyWeavers.xsd
 #*.[pP][oO][tT][mM]
 #*.[pP][pP][sS]
 #*.[pP][pP][sS][mM]
+DotNet/LinRegClr/Install/Add_Assembly.cmd.sql
