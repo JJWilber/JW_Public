@@ -6,9 +6,8 @@ This assembly provides custom aggregate functions to easily calculate linear reg
 In most SQL aggregate functions, such as AVG(), only _one_ column is specified.  In these aggregate functions, typically _two_ columns are specified.  In each record of the data source table, the two columns specified define a point used in the calculation of the linear regression.
 
 > [!IMPORTANT]
-> Records where any value is _NULL_ are ignored when computing linear regression values.
-> The schema name _must_ be specified when invoking user-defined aggregate functions, e.g.
-> ```
+> Records where any value is _NULL_ are ignored when computing linear regression values. Also, the schema name _must_ be specified when invoking user-defined aggregate functions, e.g.
+> ```sql
 > SELECT dbo.LinRegSlp(Col_X, Col_Y)
 > FROM TestData;
 > ```
@@ -77,7 +76,7 @@ PRINT 'Standard Error = ' + FORMAT(@sterr, 'F6');
 This is the output:
 
 ```
-Linear Regression CLR Assembly 1.0.0.0 by John Wilber built 17 Dec 2026
+Linear Regression CLR Assembly 1.0.0.0 by John Wilber built 18 Dec 2026
 Slope = 2.306783
 Intercept = 0.904218
 Standard Error = 0.390238
@@ -101,7 +100,7 @@ After the build, the PowerShell script _CreateAssemblyImage.ps1_ is called to cr
 This assembly is installed by running the SQLCMD file _Install_LinRegClr.cmd.sql_.  The name of the database where the assembly is to be installed must be updated manually in this file.  The BuildDir variable references the directory where the DLL is located.  This is automatically updated during the build process, but may need to be manually changed if installation is done from another directory.
 
 >[!IMPORTANT]
->Check the values for the DatabaseName and BuildDir variables in the installation script file _Install_LinRegClr.cmd.sql_ before running it.
+>Check the value for the DatabaseName variable in the installation script file _Install_LinRegClr.cmd.sql_ before running it.
 
 The installation script will remove all existing versions of the LinReg CLR assembly in the database during installation.
 
